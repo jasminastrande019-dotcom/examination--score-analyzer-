@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jasmin A — Exam Score Analyzer</title>
+<style>
+:root{
+  --purple:#7c3aed; --pink:#ec4899; --sky:#38bdf8; --bg:#f7f4ff;
+  --dark:#24143f; --white:#fff; --muted:#6b6280; --border:#e9dff8;
+}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#f9f3ff,#eef9ff);color:var(--dark)}
+button,input,select{font:inherit} button{cursor:pointer;border:0}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#7c3aed,#ec4899 55%,#38bdf8)}
+.card{background:white;border-radius:24px;box-shadow:0 20px 60px #32115c33;padding:32px;max-width:430px;width:100%}
+.logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--purple),var(--pink),var(--sky));display:grid;place-items:center;color:white;font-size:28px;font-weight:800;margin:auto}
+h1{margin:14px 0 6px;text-align:center}.sub{text-align:center;color:var(--muted);margin-bottom:24px}
+.field{margin:14px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+input,select{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;outline:none;background:#fff}
+input:focus,select:focus{border-color:var(--sky);box-shadow:0 0 0 3px #38bdf822}
+.primary{width:100%;padding:13px;border-radius:12px;color:white;font-weight:700;background:linear-gradient(90deg,var(--purple),var(--pink));margin-top:8px}
+.demo{font-size:12px;color:#766a87;text-align:center;margin-top:14px}.error{color:#c0266e;font-size:13px;text-align:center;margin-top:10px;min-height:18px}
+
+.app{display:none;min-height:100vh}.top{background:linear-gradient(90deg,#6d28d9,#db2777,#0284c7);color:#fff;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;font-size:21px}.user{font-size:13px;opacity:.95}
+.logout{background:#ffffff22;color:white;border:1px solid #ffffff66;padding:8px 12px;border-radius:10px}
+.wrap{max-width:1250px;margin:auto;padding:24px}.hero{background:white;border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:0 8px 30px #5b21b610}
+.hero h2{margin:0 0 5px}.hero p{margin:0;color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0}.tab{padding:10px 18px;border-radius:999px;background:white;border:1px solid var(--border);font-weight:700;color:#635574;white-space:nowrap}.tab.active{background:linear-gradient(90deg,#7c3aed,#ec4899);color:white;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.stat{background:white;border-radius:16px;padding:18px;border:1px solid var(--border)}.stat small{color:var(--muted);font-weight:700}.stat strong{display:block;font-size:26px;margin-top:5px}
+.panel{background:white;border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:18px}.panel h3{margin:0 0 15px}
+.formgrid{display:grid;grid-template-columns:1.2fr 1fr .8fr .8fr auto;gap:10px;align-items:end}.btn{padding:11px 14px;border-radius:10px;font-weight:700}.add{background:#7c3aed;color:white}.secondary{background:#eef2ff;color:#4c1d95}.danger{background:#fff1f2;color:#be123c}.actions{display:flex;gap:7px}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #eee8f5}th{font-size:12px;color:#6d5c7e;text-transform:uppercase;background:#fbf9ff}td{font-size:14px}
+.badge{display:inline-block;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:800}.pass{background:#dcfce7;color:#166534}.improve{background:#fef3c7;color:#92400e}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr 1fr}.formgrid .btn{width:100%}}
+@media(max-width:520px){.wrap{padding:14px}.grid{grid-template-columns:1fr 1fr}.top{padding:14px}.brand{font-size:17px}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<section id="login" class="login">
+  <div class="card">
+    <div class="logo">EA</div>
+    <h1>ExamScore Analyzer</h1>
+    <p class="sub">Sign in to manage examination results</p>
+    <div class="field"><label>Email</label><input id="email" type="email" placeholder="Enter your email"></div>
+    <div class="field"><label>Password</label><input id="password" type="password" placeholder="Enter your password"></div>
+    <button class="primary" onclick="login()">Sign In</button>
+    <div id="loginError" class="error"></div>
+    <div class="demo">Demo account: teacher@example.com / 123456</div>
+  </div>
+</section>
+
+<section id="app" class="app">
+<header class="top">
+  <div><div class="brand">📊 Jasmin A — Exam Score Analyzer</div><div class="user" id="userEmail"></div></div>
+  <button class="logout" onclick="logout()">Log out</button>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h2 id="subjectTitle">Mathematics</h2>
+    <p>Organize scores, calculate statistics, rank students, and generate reports.</p>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-subject="Mathematics" onclick="setSubject('Mathematics',this)">Math</button>
+    <button class="tab" data-subject="English" onclick="setSubject('English',this)">English</button>
+    <button class="tab" data-subject="Science" onclick="setSubject('Science',this)">Science</button>
+    <button class="tab" data-subject="Filipino" onclick="setSubject('Filipino',this)">Filipino</button>
+    <button class="tab" data-subject="ICT" onclick="setSubject('ICT',this)">ICT</button>
+  </div>
+
+  <div class="grid">
+    <div class="stat"><small>Students</small><strong id="count">0</strong></div>
+    <div class="stat"><small>Mean</small><strong id="mean">0%</strong></div>
+    <div class="stat"><small>Highest</small><strong id="high">0%</strong></div>
+    <div class="stat"><small>Lowest</small><strong id="low">0%</strong></div>
+  </div>
+
+  <div class="panel">
+    <h3>Add / Edit Examination Record</h3>
+    <div class="formgrid">
+      <div><label>Student Name</label><input id="name" placeholder="e.g. Jasmin Astrande"></div>
+      <div><label>Student ID</label><input id="sid" placeholder="e.g. 2026-001"></div>
+      <div><label>Score</label><input id="score" type="number" min="0" placeholder="85"></div>
+      <div><label>Perfect Score</label><input id="perfect" type="number" min="1" value="100"></div>
+      <button class="btn add" onclick="saveRecord()" id="saveBtn">Add Record</button>
+    </div>
+    <div class="note">Passing percentage is set to 75%. Records are saved automatically in this browser.</div>
+  </div>
+
+  <div class="panel">
+    <h3>Examination Results</h3>
+    <div class="actions" style="margin-bottom:12px">
+      <button class="btn secondary" onclick="downloadCSV()">Download CSV</button>
+      <button class="btn secondary" onclick="window.print()">Print / Save PDF</button>
+      <button class="btn danger" onclick="clearSubject()">Clear Subject</button>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Rank</th><th>Student</th><th>ID</th><th>Score</th><th>Percentage</th><th>Evaluation</th><th>Action</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</section>
+
+<script>
+const KEY='examScoreAnalyzerRecords_v1';
+let records=JSON.parse(localStorage.getItem(KEY)||'[]');
+let subject='Mathematics', editId=null;
+
+function login(){
+  const e=document.getElementById('email').value.trim(), p=document.getElementById('password').value;
+  if(e && p.length>=4){
+    sessionStorage.setItem('examUser',e);
+    showApp(e);
+  }else document.getElementById('loginError').textContent='Please enter a valid email and password.';
+}
+function showApp(e){document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';document.getElementById('userEmail').textContent=e;render();}
+function logout(){sessionStorage.removeItem('examUser');location.reload();}
+function setSubject(s,el){subject=s;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.getElementById('subjectTitle').textContent=s;editId=null;resetForm();render();}
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(records));
+}
+function saveRecord(){
+  const name=document.getElementById('name').value.trim(), sid=document.getElementById('sid').value.trim();
+  const score=Number(document.getElementById('score').value), perfect=Number(document.getElementById('perfect').value);
+  if(!name||!sid||!perfect||score<0||score>perfect){alert('Please enter valid student information and score.');return;}
+  if(editId){
+    const r=records.find(x=>x.id===editId); Object.assign(r,{name,sid,score,perfect,subject});
+  }else records.push({id:Date.now(),name,sid,score,perfect,subject});
+  save();editId=null;resetForm();render();
+}
+function resetForm(){document.getElementById('name').value='';document.getElementById('sid').value='';document.getElementById('score').value='';document.getElementById('perfect').value=100;document.getElementById('saveBtn').textContent='Add Record';}
+function editRecord(id){
+  const r=records.find(x=>x.id===id); if(!r)return;
+  editId=id;document.getElementById('name').value=r.name;document.getElementById('sid').value=r.sid;document.getElementById('score').value=r.score;document.getElementById('perfect').value=r.perfect;document.getElementById('saveBtn').textContent='Update Record';window.scrollTo({top:300,behavior:'smooth'});
+}
+function deleteRecord(id){if(confirm('Delete this record?')){records=records.filter(x=>x.id!==id);save();render();}}
+function pct(r){return (r.score/r.perfect*100)}
+function render(){
+  const arr=records.filter(r=>r.subject===subject).sort((a,b)=>pct(b)-pct(a));
+  document.getElementById('count').textContent=arr.length;
+  const ps=arr.map(pct);
+  const avg=ps.length?ps.reduce((a,b)=>a+b,0)/ps.length:0;
+  document.getElementById('mean').textContent=avg.toFixed(1)+'%';
+  document.getElementById('high').textContent=(ps.length?Math.max(...ps):0).toFixed(1)+'%';
+  document.getElementById('low').textContent=(ps.length?Math.min(...ps):0).toFixed(1)+'%';
+  const tb=document.getElementById('tbody');
+  if(!arr.length){tb.innerHTML='<tr><td colspan="7" class="empty">No examination records yet. Add a student above.</td></tr>';return;}
+  tb.innerHTML=arr.map((r,i)=>`<tr>
+    <td><b>#${i+1}</b></td><td>${esc(r.name)}</td><td>${esc(r.sid)}</td>
+    <td>${r.score}/${r.perfect}</td><td><b>${pct(r).toFixed(1)}%</b></td>
+    <td><span class="badge ${pct(r)>=75?'pass':'improve'}">${pct(r)>=75?'Passed':'Needs Improvement'}</span></td>
+    <td><div class="actions"><button class="btn secondary" onclick="editRecord(${r.id})">Edit</button><button class="btn danger" onclick="deleteRecord(${r.id})">Delete</button></div></td>
+  </tr>`).join('');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function clearSubject(){if(confirm('Clear all records for '+subject+'?')){records=records.filter(r=>r.subject!==subject);save();render();}}
+function downloadCSV(){
+  const arr=records.filter(r=>r.subject===subject).sort((a,b)=>pct(b)-pct(a));
+  let csv='Rank,Student Name,Student ID,Score,Perfect Score,Percentage,Evaluation,Subject\n';
+  arr.forEach((r,i)=>csv+=`${i+1},"${r.name.replaceAll('"','""')}","${r.sid}",${r.score},${r.perfect},${pct(r).toFixed(1)}%,${pct(r)>=75?'Passed':'Needs Improvement'},${subject}\n`);
+  const blob=new Blob([csv],{type:'text/csv'}), a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=subject.replaceAll(' ','_')+'_Exam_Results.csv';a.click();URL.revokeObjectURL(a.href);
+}
+if(sessionStorage.getItem('examUser')) showApp(sessionStorage.getItem('examUser'));
+</script>
+</body>
+</html>
